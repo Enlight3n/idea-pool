@@ -1,0 +1,9 @@
+{
+  "name": "工作台 · TaskBoard",
+  "short_name": "工作台",
+  "description": "三栏日常任务与工作笔记看板",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}

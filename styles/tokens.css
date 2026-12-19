@@ -1,0 +1,142 @@
+/* ==========================================================================
+ * 灵光库 v2 · Mintlify Design System (对齐 VitePress/_shared/theme/base.css)
+ * Light: Pure White (#ffffff) × Cool Slate (#fafafa / #e4e4e7) × Mintlify Emerald (#0d9373)
+ * Dark:  Deep Obsidian (#0b0c0e) × Carbon Slate (#111317) × Mint Emerald (#34d399)
+ * ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg-app: #ffffff;
+  --bg-topbar: rgba(255, 255, 255, 0.86);
+  --bg-column: #fafafa;
+  --bg-surface-grid: rgba(9, 9, 11, 0.045);
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-soft: #f4f4f5;
+  --bg-input: #ffffff;
+  --bg-ghost-hover: #f4f4f5;
+  --bg-chip: #f4f4f5;
+  --bg-chip-hover: #ececef;
+  --bg-chip-active: rgba(13, 147, 115, 0.09);
+  --bg-tag: #f4f4f5;
+  --bg-backdrop: rgba(9, 9, 11, 0.26);
+
+  --border-hairline: #f0f0f2;
+  --border-card: #e4e4e7;
+  --border-card-hover: rgba(13, 147, 115, 0.34);
+  --border-strong: #d4d4d8;
+  --border-brand: rgba(13, 147, 115, 0.28);
+  --border-focus: #0d9373;
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #8e8e98;
+  --text-tag: #52525b;
+
+  --accent: #0d9373;
+  --accent-hover: #0a785d;
+  --accent-fg: #ffffff;
+  --accent-text: #0d9373;
+  --kbd-bg: rgba(255, 255, 255, 0.2);
+
+  --dot-todo: #0d9373;
+  --dot-pool: #0284c7;
+  --dot-ice: #8e8e98;
+  --dot-polish: #d97706;
+  --dot-danger: #e11d48;
+
+  --danger-soft: rgba(225, 29, 72, 0.1);
+  --danger-text: #e11d48;
+  --amber-soft: rgba(217, 119, 6, 0.1);
+  --amber-text: #b45309;
+  --green-soft: rgba(5, 150, 105, 0.1);
+  --green-text: #059669;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 4px 14px rgba(13, 147, 115, 0.07);
+  --shadow-float: 0 16px 38px rgba(9, 9, 11, 0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* 主分组标签 8 组高辨识配色（浅色主题） */
+  --ptag-0-bg: rgba(13, 147, 115, 0.12); --ptag-0-fg: #0a785d; --ptag-0-bd: rgba(13, 147, 115, 0.34);
+  --ptag-1-bg: rgba(2, 132, 199, 0.11);  --ptag-1-fg: #0369a1; --ptag-1-bd: rgba(2, 132, 199, 0.32);
+  --ptag-2-bg: rgba(124, 58, 237, 0.10); --ptag-2-fg: #6d28d9; --ptag-2-bd: rgba(124, 58, 237, 0.30);
+  --ptag-3-bg: rgba(217, 119, 6, 0.12);  --ptag-3-fg: #b45309; --ptag-3-bd: rgba(217, 119, 6, 0.34);
+  --ptag-4-bg: rgba(225, 29, 72, 0.10);  --ptag-4-fg: #be123c; --ptag-4-bd: rgba(225, 29, 72, 0.30);
+  --ptag-5-bg: rgba(8, 145, 178, 0.11);  --ptag-5-fg: #0e7490; --ptag-5-bd: rgba(8, 145, 178, 0.32);
+  --ptag-6-bg: rgba(79, 70, 229, 0.10);  --ptag-6-fg: #4338ca; --ptag-6-bd: rgba(79, 70, 229, 0.30);
+  --ptag-7-bg: rgba(101, 163, 13, 0.12); --ptag-7-fg: #4d7c0f; --ptag-7-bd: rgba(101, 163, 13, 0.34);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #0b0c0e;
+  --bg-topbar: rgba(11, 12, 14, 0.84);
+  --bg-column: #0f1115;
+  --bg-surface-grid: rgba(255, 255, 255, 0.035);
+  --bg-card: #111317;
+  --bg-card-hover: #15181e;
+  --bg-elevated: #111317;
+  --bg-soft: #15171c;
+  --bg-input: #0b0c0e;
+  --bg-ghost-hover: #15171c;
+  --bg-chip: #15171c;
+  --bg-chip-hover: #1c1f26;
+  --bg-chip-active: rgba(52, 211, 153, 0.12);
+  --bg-tag: #15171c;
+  --bg-backdrop: rgba(0, 0, 0, 0.62);
+
+  --border-hairline: rgba(255, 255, 255, 0.07);
+  --border-card: rgba(255, 255, 255, 0.09);
+  --border-card-hover: rgba(52, 211, 153, 0.34);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-brand: rgba(52, 211, 153, 0.3);
+  --border-focus: #34d399;
+
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-tag: #a1a1aa;
+
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-fg: #09090b;
+  --accent-text: #34d399;
+  --kbd-bg: rgba(9, 9, 11, 0.16);
+
+  --dot-todo: #34d399;
+  --dot-pool: #38bdf8;
+  --dot-ice: #71717a;
+  --dot-polish: #fbbf24;
+  --dot-danger: #fb7185;
+
+  --danger-soft: rgba(251, 113, 133, 0.12);
+  --danger-text: #fb7185;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-text: #fbbf24;
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --green-text: #34d399;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.56);
+
+  /* 主分组标签 8 组高辨识配色（暗色主题） */
+  --ptag-0-bg: rgba(52, 211, 153, 0.16); --ptag-0-fg: #6ee7b7; --ptag-0-bd: rgba(52, 211, 153, 0.38);
+  --ptag-1-bg: rgba(56, 189, 248, 0.16); --ptag-1-fg: #7dd3fc; --ptag-1-bd: rgba(56, 189, 248, 0.38);
+  --ptag-2-bg: rgba(167, 139, 250, 0.16);--ptag-2-fg: #c4b5fd; --ptag-2-bd: rgba(167, 139, 250, 0.38);
+  --ptag-3-bg: rgba(251, 191, 36, 0.16); --ptag-3-fg: #fcd34d; --ptag-3-bd: rgba(251, 191, 36, 0.38);
+  --ptag-4-bg: rgba(251, 113, 133, 0.16);--ptag-4-fg: #fda4af; --ptag-4-bd: rgba(251, 113, 133, 0.38);
+  --ptag-5-bg: rgba(34, 211, 238, 0.16); --ptag-5-fg: #67e8f9; --ptag-5-bd: rgba(34, 211, 238, 0.38);
+  --ptag-6-bg: rgba(129, 140, 248, 0.16);--ptag-6-fg: #a5b4fc; --ptag-6-bd: rgba(129, 140, 248, 0.38);
+  --ptag-7-bg: rgba(163, 230, 53, 0.16); --ptag-7-fg: #bef264; --ptag-7-bd: rgba(163, 230, 53, 0.38);
+}

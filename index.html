@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>工作台 · TaskBoard</title>
+  <link rel="manifest" href="manifest.json" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('idea_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. 极简顶栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-glyph">✦</span>
+          <span>工作台</span>
+        </div>
+        <span class="topbar-divider"></span>
+        <nav id="workspaceStrip" class="ws-strip" aria-label="工作空间"></nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnNewIdea" type="button" class="btn-primary hide-mobile" title="新建 (N)">
+          <span>＋ 新建</span>
+          <span class="kbd-hint">N</span>
+        </button>
+
+        <button id="btnOpenArchive" type="button" class="btn-ghost" title="已完成">
+          <span>已完成</span>
+          <span id="topDoneCount" class="count-muted">0</span>
+        </button>
+
+        <span class="topbar-divider hide-mobile"></span>
+
+        <button id="btnSyncNow" type="button" class="btn-ghost sync-pill" title="同步">
+          <span id="syncStatusDot" class="status-dot"></span>
+          <span id="syncStatusText">本地已存</span>
+        </button>
+
+        <button id="btnOpenRevert" type="button" class="btn-ghost" title="版本历史">
+          <span>↺ 回退</span>
+        </button>
+
+        <button id="btnToggleTheme" type="button" class="btn-ghost" title="切换主题">☾</button>
+        <button id="btnOpenSettings" type="button" class="btn-ghost" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <!-- 2. 搜索与筛选条 -->
+    <div class="filterbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="text" class="search-input" placeholder="搜索...  /" />
+        <button id="btnClearSearch" type="button" class="search-clear" title="清除">×</button>
+      </div>
+      <span class="topbar-divider"></span>
+      <div id="filterChipStrip" class="chip-scroll"></div>
+    </div>
+
+    <!-- 移动端分区切换条 -->
+    <div class="mobile-section-tabs">
+      <button type="button" class="mobile-sec-btn" data-mob-sec="todo">
+        <span class="dot-mini dot-todo"></span>Now <span id="mob-count-todo" class="count-muted">0</span>
+      </button>
+      <button type="button" class="mobile-sec-btn active" data-mob-sec="pool">
+        <span class="dot-mini dot-pool"></span>Next <span id="mob-count-pool" class="count-muted">0</span>
+      </button>
+      <button type="button" class="mobile-sec-btn" data-mob-sec="ice">
+        <span class="dot-mini dot-ice"></span>Later <span id="mob-count-ice" class="count-muted">0</span>
+      </button>
+    </div>
+
+    <!-- 3. 主工作区：左栏常驻「进行中」 + 右主区同构双 Tab（中列标签组 | 右列组内排序） -->
+    <main id="kanbanBoard" class="board">
+      <!-- 左栏：进行中 -->
+      <section id="col-todo" class="column" data-sec="todo">
+        <div class="col-header">
+          <div class="col-title-row">
+            <div class="col-title-left">
+              <span class="dot-mini dot-todo"></span>
+              <span>Now</span>
+              <span id="count-todo" class="count-muted">0</span>
+            </div>
+            <button type="button" class="col-quick-btn" data-action="toggle-col-quick" data-col="todo" title="快速录入">＋</button>
+          </div>
+          <div id="quickbox-todo" class="quick-add-box">
+            <input id="quickinput-todo" type="text" class="quick-add-input" placeholder="标题 #标签" />
+            <div id="quickdedup-todo"></div>
+          </div>
+        </div>
+        <div id="list-todo" class="card-list"></div>
+      </section>
+
+      <!-- 右主区：候选池 / 已搁置（同构主从视图） -->
+      <section id="rightWorkspace" class="right-pane-shell mobile-active">
+        <div class="right-pane-topbar">
+          <div class="seg-group right-tab-switch">
+            <button id="tabBtnPool" type="button" class="seg-btn active" data-action="switch-right-tab" data-tab="pool">
+              <span class="dot-mini dot-pool"></span>
+              <span>Next</span>
+              <span id="count-pool" class="count-muted">0</span>
+            </button>
+            <button id="tabBtnIce" type="button" class="seg-btn" data-action="switch-right-tab" data-tab="ice">
+              <span class="dot-mini dot-ice"></span>
+              <span>Later</span>
+              <span id="count-ice" class="count-muted">0</span>
+            </button>
+          </div>
+
+          <div class="right-pane-actions">
+            <button id="btnChampionPk" type="button" class="btn-ghost btn-compact" data-action="open-champion-pk" title="各组头 1v1 排序">
+              <span>冠军 PK</span>
+            </button>
+            <button type="button" class="col-quick-btn" data-action="toggle-col-quick" data-col="right" title="快速录入">＋</button>
+          </div>
+        </div>
+
+        <div id="quickbox-right" class="quick-add-box right-quick-box">
+          <input id="quickinput-right" type="text" class="quick-add-input" placeholder="标题 #标签" />
+          <div id="quickdedup-right"></div>
+        </div>
+
+        <div id="masterDetailGrid" class="master-detail-grid">
+          <!-- 中列：标签组列表（展示各组组头原貌，长按拖拽排组序） -->
+          <div id="groupListPane" class="md-pane md-pane-groups">
+            <div id="list-groups" class="group-list"></div>
+          </div>
+
+          <!-- 右列：当前选中标签组的组内列表（长按拖拽排组内序） -->
+          <div id="groupDetailPane" class="md-pane md-pane-detail">
+            <div id="groupDetailHeader" class="detail-pane-header"></div>
+            <div id="quickbox-group" class="quick-add-box group-quick-box">
+              <input id="quickinput-group" type="text" class="quick-add-input" placeholder="标题（自动带当前主标签）" />
+              <div id="quickdedup-group"></div>
+            </div>
+            <div id="list-group-items" class="card-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 移动端吸底新建条 -->
+    <div class="mobile-fab-bar">
+      <button id="btnMobileFabNew" type="button" class="btn-primary">＋ 新建</button>
+    </div>
+  </div>
+
+  <!-- 4. 单一右侧滑出抽屉槽 -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawerPanel" class="drawer-panel" aria-label="侧边抽屉">
+    <div class="drawer-header">
+      <span id="drawerHeaderTitle" class="drawer-title">详情</span>
+      <button id="btnDrawerCloseX" type="button" class="btn-ghost">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <!-- 5. 居中轻量模态框槽 -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <!-- 6. 右下角非阻塞撤销浮条 -->
+  <div id="undoToast" class="undo-toast">
+    <span id="undoToastMsg">已操作</span>
+    <button id="btnUndoNow" type="button" class="btn-outline" style="height:24px;padding:0 9px;font-size:12px;">撤销</button>
+    <button id="btnUndoDismiss" type="button" class="btn-ghost" style="height:24px;padding:0 6px;">×</button>
+  </div>
+
+  <script src="js/markdown.js"></script>
+  <script src="js/dedup.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
